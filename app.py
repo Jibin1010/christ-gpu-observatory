@@ -49,7 +49,33 @@ st.markdown(
     [data-testid="stSidebar"] .stRadio label { padding:.25rem 0; }
     [data-testid="stSidebar"] [data-baseweb="radio"] div[aria-checked="true"] { color:#F7D774 !important; }
     [data-testid="stSidebar"] hr { border-color:rgba(255,255,255,.12); }
-    [data-testid="stSidebar"] .stButton button { background:#FFFFFF; color:#172554; border:0; font-weight:700; }
+    [data-testid="stSidebar"] .stButton button {
+        min-height:2.75rem; padding:.55rem 1rem; border-radius:11px; font-weight:700;
+        color:#FFFFFF !important; border:1px solid rgba(247,215,116,.32);
+        background:linear-gradient(135deg,#A61B46 0%,#8A1538 58%,#64102C 100%);
+        box-shadow:0 7px 20px rgba(76,10,34,.32), inset 0 1px 0 rgba(255,255,255,.13);
+        transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    [data-testid="stSidebar"] .stButton button:hover {
+        color:#FFFFFF !important; border-color:#F7D774;
+        box-shadow:0 11px 26px rgba(76,10,34,.42), inset 0 1px 0 rgba(255,255,255,.18);
+        transform:translateY(-1px);
+    }
+    [data-testid="stSidebar"] .stButton button:active { transform:translateY(0) scale(.985); }
+    [data-testid="stSidebar"] .stButton button:focus-visible {
+        outline:2px solid #F7D774; outline-offset:2px;
+    }
+    [data-testid="stSidebar"] .stButton button [data-testid="stIconMaterial"] {
+        color:#F7D774 !important; transition:transform .35s ease;
+    }
+    [data-testid="stSidebar"] .stButton button:hover [data-testid="stIconMaterial"] {
+        transform:rotate(180deg);
+    }
+    .refresh-state { display:flex; align-items:center; gap:.42rem; color:#9EABC5;
+        font-size:.66rem; letter-spacing:.04em; margin:.55rem 0 .15rem; }
+    .refresh-dot { width:6px; height:6px; border-radius:50%; background:#52D6B2;
+        box-shadow:0 0 0 3px rgba(82,214,178,.12); }
+    .refresh-dot.manual { background:#F7D774; box-shadow:0 0 0 3px rgba(247,215,116,.12); }
     .brand { display:flex; align-items:center; gap:.8rem; margin:.25rem 0 1.1rem; }
     .brand-mark { width:44px; height:44px; display:grid; place-items:center; border-radius:13px;
         background:linear-gradient(145deg,#A61B46,#64102C); color:white; font:700 22px 'Space Grotesk';
@@ -212,14 +238,32 @@ with st.sidebar:
     )
     auto_refresh = st.toggle("Auto-refresh", value=True)
     refresh_seconds = st.select_slider("Refresh interval", options=(5, 10, 15, 30), value=10, format_func=lambda value: f"{value}s")
-    if st.button("↻ Refresh now", width="stretch"):
+    if st.button(
+        "Refresh telemetry",
+        icon=":material/refresh:",
+        width="stretch",
+        type="primary",
+        help="Fetch a new snapshot now and bypass the 5-second telemetry cache.",
+    ):
         load_snapshot.clear()
+        st.session_state["_manual_refresh_toast"] = True
         st.rerun()
     if auto_refresh:
+        st.markdown(
+            f'<div class="refresh-state"><span class="refresh-dot"></span>'
+            f'AUTO · UPDATES EVERY {refresh_seconds}s</div>',
+            unsafe_allow_html=True,
+        )
         if st_autorefresh is not None:
             st_autorefresh(interval=refresh_seconds * 1000, key=f"cluster_refresh_{refresh_seconds}")
         else:
             st.caption("Install `streamlit-autorefresh` for automatic updates.")
+    else:
+        st.markdown(
+            '<div class="refresh-state"><span class="refresh-dot manual"></span>'
+            "MANUAL MODE · REFRESH TO UPDATE</div>",
+            unsafe_allow_html=True,
+        )
     st.divider()
     st.caption("JIBIN JIJO · 2647261")
     st.caption("CAIA · CHRIST University")
@@ -239,6 +283,8 @@ st.markdown(
     unsafe_allow_html=True,
 )
 show_flashes()
+if st.session_state.pop("_manual_refresh_toast", False):
+    st.toast("Telemetry refreshed with a new snapshot.", icon=":material/check_circle:")
 
 
 def render_overview() -> None:
@@ -378,7 +424,7 @@ def render_live_telemetry() -> None:
     history_tab, sensors_tab, data_tab = st.tabs(["Telemetry history", "Per-GPU sensors", "Raw data & export"])
     with history_tab:
         if node_history.empty:
-            st.info("No history has been recorded for this node yet. Keep auto-refresh enabled or click Refresh now.")
+            st.info("No history has been recorded for this node yet. Keep auto-refresh enabled or click Refresh telemetry.")
         else:
             st.plotly_chart(charts.history_chart(node_history, node["node_name"]), width="stretch", config={"displayModeBar": False})
             st.caption(f"{len(node_history)} samples in the last 6 hours · timestamps in UTC")

@@ -39,3 +39,6 @@ def test_all_pages_load_and_a_job_can_be_submitted(monkeypatch, tmp_path):
 
     find(app.button, "Advance lab time +5 min").click().run()
     assert not app.exception
+
+    find(app.button, "Refresh telemetry").click().run()
+    assert not app.exception
