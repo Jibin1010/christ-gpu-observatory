@@ -1,0 +1,8 @@
+streamlit>=1.50,<2.0
+pandas>=2.0,<3.0
+numpy>=1.24,<3.0
+plotly>=5.18,<7.0
+psutil>=5.9,<8.0
+streamlit-autorefresh>=1.0.1,<2.0
+# Provides the `pynvml` module. NVML still requires an NVIDIA driver at runtime.
+nvidia-ml-py>=12.535.108
