@@ -11,9 +11,11 @@
 | Register number | **2647261** |
 | Programming environment | **Python 3.11** |
 | Application type | Streamlit monitoring and scheduling prototype |
-| Faculty / course section | `[STUDENT TO REPLACE: add faculty and section details]` |
-| Academic year | `[STUDENT TO REPLACE: add academic year]` |
-| Submission date | `[STUDENT TO REPLACE: add submission date]` |
+| Faculty / course section | **MCA · CAIA Python Assignment** |
+| Academic year | **2026–2027** |
+| Submission date | **29 November 2026** |
+| GitHub repository | <https://github.com/Jibin1010/christ-gpu-observatory> |
+| Live Streamlit app | <https://christ-gpu-observatory.streamlit.app/> |
 
 ## Abstract
 
@@ -286,9 +288,13 @@ At the time of preparation, **14 tests passed** in the clean virtual environment
 - demo reset and payload validation;
 - a headless Streamlit smoke test of all four views and an end-to-end job submission.
 
-### 6.2 Manual browser validation
+### 6.2 Manual browser & live cloud deployment validation
 
-A local Streamlit server was exercised in Chromium. All four pages rendered without browser console errors or Streamlit exception panels. The responsive grid, tables, charts, form controls, queue tabs, and export controls were inspected at a narrow laptop-width viewport. Automatic refresh changed the displayed sample timestamp at the selected interval. The optional NVML package was installed in the clean environment; because the test machine has no NVIDIA driver, the app correctly displayed an NVML-unavailable message and continued with labelled synthetic telemetry. The host CPU/RAM path remained active.
+A local Streamlit server and the live Streamlit Community Cloud deployment (<https://christ-gpu-observatory.streamlit.app/>) were exercised in Chromium. All four sidebar views (**Campus Overview**, **Live Telemetry**, **AI Job Scheduler**, and **Workload Analytics**) rendered without browser console errors or Streamlit exception panels. The responsive grid, tables, charts, form controls, queue tabs, and CSV export controls were verified. Because the cloud container has no NVIDIA driver, the app displayed an NVML-unavailable message (`NVML Shared Library Not Found`) while keeping host CPU/RAM (`psutil`) active alongside the labelled synthetic cluster telemetry.
+
+![Campus Overview on Streamlit Community Cloud](docs/screenshots/campus_overview.png)
+
+![Workload Analytics on Streamlit Community Cloud](docs/screenshots/workload_analytics.png)
 
 No claim is made that the synthetic numbers represent campus hardware or that the scheduler improves real turnaround time. Those would require deployment on the actual cluster and a controlled comparison.
 
@@ -357,10 +363,10 @@ The application creates `data/christ_gpu.db` on first launch. To begin from the 
 
 ## Appendix B: Submission checklist
 
-- [ ] Replace faculty, section, academic year, and submission-date placeholders on page 1.
-- [ ] Replace GitHub, deployment, and screenshot placeholders in `README.md`.
-- [ ] Push the folder to the student's own GitHub repository; do not commit the local `.venv` or database files.
-- [ ] Deploy `app.py` on Streamlit Community Cloud and test all four views.
+- [x] Replace faculty, section, academic year, and submission-date placeholders on page 1.
+- [x] Replace GitHub, deployment, and screenshot placeholders in `README.md`.
+- [x] Push the folder to the student's own GitHub repository; do not commit the local `.venv` or database files.
+- [x] Deploy `app.py` on Streamlit Community Cloud and test all four views.
 - [ ] Submit the repository and deployed links in Google Classroom before the deadline.
 - [ ] Prepare a two-minute demo flow: Overview → Live Telemetry source label → submit a job → advance time → Analytics.
 - [ ] Keep the synthetic/host telemetry distinction clear during the viva.

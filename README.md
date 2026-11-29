@@ -240,8 +240,8 @@ No universal performance numbers are claimed: sensor values and timings depend o
 
 ## Submission links
 
-- **GitHub repository:** `[STUDENT TO REPLACE: insert your actual repository URL, or write "Not submitted".]`
-- **Deployed application:** `[STUDENT TO REPLACE: insert your actual Streamlit Community Cloud URL, or write "Not deployed".]`
-- **Screenshots/evidence:** `[STUDENT TO REPLACE: add your own screenshots and validation evidence.]`
+- **GitHub repository:** <https://github.com/Jibin1010/christ-gpu-observatory>
+- **Deployed application:** <https://christ-gpu-observatory.streamlit.app/>
+- **Screenshots/evidence:** Live deployment screenshots in [docs/screenshots/campus_overview.png](docs/screenshots/campus_overview.png) and [docs/screenshots/workload_analytics.png](docs/screenshots/workload_analytics.png); all 14 automated tests pass via `.venv/bin/python -m pytest -q`.
 
-A local Git repository has been initialised on the `main` branch. The database, virtual environment, caches, and exported CSVs are excluded by `.gitignore`. Replace the placeholders above, commit, create the student's GitHub repository, and push. A deployment cannot be published without the student's own Streamlit/GitHub account.
+The repository is published on the `main` branch (`data/*.db`, `.venv/`, caches, and exported CSVs remain excluded by `.gitignore`).
