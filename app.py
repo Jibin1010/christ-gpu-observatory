@@ -247,6 +247,7 @@ with st.sidebar:
     ):
         load_snapshot.clear()
         st.session_state["_manual_refresh_toast"] = True
+        st.session_state["_force_telemetry_record"] = True
         st.rerun()
     if auto_refresh:
         st.markdown(
@@ -271,7 +272,8 @@ with st.sidebar:
 use_host = mode == "Hybrid demo"
 nodes, gpus, info = load_snapshot(use_host, use_host)
 tick_result = scheduler.tick(nodes)
-database.record_telemetry(nodes)
+force_telemetry_record = st.session_state.pop("_force_telemetry_record", False)
+database.record_telemetry(nodes, minimum_interval_s=0 if force_telemetry_record else 15)
 jobs = database.list_jobs()
 nodes = add_allocation_columns(nodes, jobs)
 history = database.load_telemetry(hours=6)

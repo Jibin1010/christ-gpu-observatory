@@ -1,7 +1,8 @@
 """Host and synthetic telemetry for the CHRIST GPU cluster digital twin.
 
-Synthetic values are deterministic within a 30-second sampling bucket. NVML and
-psutil are optional at runtime; missing hardware/drivers never stop the demo.
+Synthetic values are deterministic within a two-second sampling bucket, so each
+new refresh produces a new sensor sample. NVML and psutil are optional at
+runtime; missing hardware/drivers never stop the demo.
 """
 from __future__ import annotations
 
@@ -84,7 +85,7 @@ def host_metrics() -> dict:
 
 def _synthetic_node(profile: dict, node_index: int, now: datetime) -> tuple[dict, list[dict]]:
     minute = now.timestamp() / 60
-    bucket = int(now.timestamp() // 30)
+    bucket = int(now.timestamp() // 2)
     seed = zlib.crc32(profile["node_id"].encode()) + bucket
     rng = np.random.default_rng(seed)
     gpu_rows: list[dict] = []
